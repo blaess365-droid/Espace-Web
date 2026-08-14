@@ -1,0 +1,2091 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Espace Web — Templates web premium</title>
+  <meta
+    name="description"
+    content="Des templates web modernes, rapides et prêts à personnaliser."
+  >
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  >
+
+  <style>
+    :root {
+      --ink: #10151c;
+      --paper: #f2f4f2;
+      --blue: #2547b8;
+      --signal: #0e41e8;
+      --graphite: #5b6472;
+      --line: #d7dce0;
+      --white: #ffffff;
+
+      --display: "Space Grotesk", sans-serif;
+      --body: "Inter", sans-serif;
+      --mono: "IBM Plex Mono", monospace;
+
+      --container: 1152px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--body);
+      overflow-x: hidden;
+    }
+
+    body.menu-open {
+      overflow: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    ::selection {
+      background: var(--signal);
+      color: white;
+    }
+
+    /* =========================
+       GLOBAL
+    ========================= */
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin: 0 auto;
+      padding-left: 24px;
+      padding-right: 24px;
+    }
+
+    .signal {
+      color: var(--signal);
+    }
+
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 14px;
+      color: var(--graphite);
+      font-family: var(--mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: .14em;
+    }
+
+    .eyebrow-line {
+      width: 22px;
+      height: 1px;
+      background: var(--line);
+      flex: 0 0 auto;
+    }
+
+    .section {
+      padding-top: 100px;
+      padding-bottom: 100px;
+    }
+
+    .section-border {
+      border-top: 1px solid var(--line);
+    }
+
+    .section-title {
+      margin-bottom: 45px;
+      font-family: var(--display);
+      font-size: clamp(34px, 4vw, 50px);
+      font-weight: 700;
+      line-height: 1.03;
+      letter-spacing: -.035em;
+    }
+
+    /* =========================
+       BUTTONS
+    ========================= */
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+
+      padding: 13px 20px;
+
+      border-radius: 2px;
+
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: .05em;
+
+      transition:
+        transform .2s ease,
+        opacity .2s ease,
+        box-shadow .2s ease;
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+    }
+
+    .button-dark {
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    .button-signal {
+      background: var(--signal);
+      color: white;
+    }
+
+    .button-outline {
+      border: 1px solid var(--ink);
+      color: var(--ink);
+      background: transparent;
+    }
+
+    /* =========================
+       HEADER
+    ========================= */
+
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+
+      height: 66px;
+
+      background: rgba(242, 244, 242, .9);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+
+      border-bottom: 1px solid var(--line);
+    }
+
+    .header-inner {
+      height: 100%;
+
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      height: 42px;
+    }
+
+    .logo img {
+      display: block;
+      width: auto;
+      max-width: 180px;
+      height: 40px;
+      object-fit: contain;
+    }
+
+    .logo-fallback {
+      display: none;
+
+      font-family: var(--display);
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -.04em;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .nav a {
+      color: var(--graphite);
+
+      font-family: var(--mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: .07em;
+
+      transition: color .2s ease;
+    }
+
+    .nav a:hover {
+      color: var(--signal);
+    }
+
+    .mobile-toggle {
+      display: none;
+
+      width: 42px;
+      height: 42px;
+
+      align-items: center;
+      justify-content: center;
+
+      border: 1px solid var(--line);
+      background: transparent;
+
+      cursor: pointer;
+    }
+
+    .hamburger {
+      position: relative;
+      width: 19px;
+      height: 14px;
+    }
+
+    .hamburger span {
+      position: absolute;
+      left: 0;
+
+      width: 100%;
+      height: 1px;
+
+      background: var(--ink);
+
+      transition: .25s ease;
+    }
+
+    .hamburger span:nth-child(1) {
+      top: 0;
+    }
+
+    .hamburger span:nth-child(2) {
+      top: 6px;
+    }
+
+    .hamburger span:nth-child(3) {
+      top: 12px;
+    }
+
+    .mobile-toggle.active .hamburger span:nth-child(1) {
+      top: 6px;
+      transform: rotate(45deg);
+    }
+
+    .mobile-toggle.active .hamburger span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .mobile-toggle.active .hamburger span:nth-child(3) {
+      top: 6px;
+      transform: rotate(-45deg);
+    }
+
+    /* =========================
+       HERO
+    ========================= */
+
+    .hero {
+      position: relative;
+
+      padding-top: 90px;
+      padding-bottom: 110px;
+
+      background-image:
+        linear-gradient(var(--line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--line) 1px, transparent 1px);
+
+      background-size: 48px 48px;
+      background-position: -1px -1px;
+    }
+
+    .hero-inner {
+      display: grid;
+      grid-template-columns: 1.08fr .92fr;
+      align-items: center;
+      gap: 70px;
+    }
+
+    .hero h1 {
+      max-width: 720px;
+
+      font-family: var(--display);
+      font-size: clamp(48px, 6vw, 76px);
+      font-weight: 700;
+      line-height: .96;
+      letter-spacing: -.045em;
+    }
+
+    .hero-description {
+      max-width: 525px;
+
+      margin-top: 25px;
+
+      color: var(--graphite);
+
+      font-size: 15px;
+      line-height: 1.8;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+
+      margin-top: 32px;
+    }
+
+    /* =========================
+       HERO IMAGE PREVIEW
+    ========================= */
+
+    .preview-wrapper {
+      position: relative;
+    }
+
+    .preview {
+      position: relative;
+
+      padding: 9px;
+
+      background: white;
+
+      border: 1px solid var(--ink);
+      border-radius: 5px;
+
+      box-shadow: 18px 18px 0 rgba(16, 21, 28, .035);
+    }
+
+    .crop {
+      position: absolute;
+      z-index: 3;
+
+      width: 15px;
+      height: 15px;
+
+      pointer-events: none;
+    }
+
+    .crop.tl {
+      top: -1px;
+      left: -1px;
+      border-top: 1px solid currentColor;
+      border-left: 1px solid currentColor;
+    }
+
+    .crop.tr {
+      top: -1px;
+      right: -1px;
+      border-top: 1px solid currentColor;
+      border-right: 1px solid currentColor;
+    }
+
+    .crop.bl {
+      bottom: -1px;
+      left: -1px;
+      border-bottom: 1px solid currentColor;
+      border-left: 1px solid currentColor;
+    }
+
+    .crop.br {
+      right: -1px;
+      bottom: -1px;
+      border-right: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+
+    .preview-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+
+      padding: 2px 8px 10px;
+
+      border-bottom: 1px solid var(--line);
+
+      color: var(--graphite);
+
+      font-family: var(--mono);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+    }
+
+    .preview-image {
+      width: 100%;
+      height: 360px;
+
+      display: block;
+
+      object-fit: cover;
+
+      margin-top: 10px;
+
+      border-radius: 3px;
+
+      background: #e8eaeb;
+    }
+
+    .preview-line {
+      position: absolute;
+      left: 18px;
+      right: 18px;
+      bottom: -16px;
+
+      height: 1px;
+      background: var(--ink);
+    }
+
+    /* =========================
+       STATS
+    ========================= */
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+
+      margin-top: 70px;
+      padding-top: 32px;
+
+      border-top: 1px solid var(--line);
+    }
+
+    .stat {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+    }
+
+    .stat strong {
+      font-family: var(--display);
+      font-size: 26px;
+      font-weight: 700;
+    }
+
+    .stat span {
+      color: var(--graphite);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    /* =========================
+       TEMPLATE HEADER
+    ========================= */
+
+    .collection-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 40px;
+
+      margin-bottom: 45px;
+    }
+
+    .collection-header .section-title {
+      margin-bottom: 0;
+    }
+
+    .collection-description {
+      max-width: 390px;
+
+      color: var(--graphite);
+
+      font-size: 14px;
+      line-height: 1.75;
+    }
+
+    /* =========================
+       TEMPLATE CARDS
+    ========================= */
+
+    .templates-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .template-card {
+      padding: 16px;
+
+      background: white;
+
+      border: 1px solid var(--line);
+      border-radius: 5px;
+
+      transition:
+        transform .3s ease,
+        box-shadow .3s ease;
+    }
+
+    .template-card:hover {
+      transform: translateY(-7px);
+      box-shadow: 0 20px 35px rgba(16, 21, 28, .08);
+    }
+
+    /*
+      IMAGE DU TEMPLATE
+    */
+
+    .template-preview {
+      position: relative;
+
+      height: 230px;
+      overflow: hidden;
+
+      background: #e8eaeb;
+
+      border: 1px solid var(--line);
+      border-radius: 4px;
+    }
+
+    .template-preview img {
+      width: 100%;
+      height: 100%;
+
+      display: block;
+
+      object-fit: cover;
+
+      transition: transform .5s ease;
+    }
+
+    .template-card:hover .template-preview img {
+      transform: scale(1.04);
+    }
+
+    .image-overlay {
+      position: absolute;
+      inset: 0;
+
+      display: flex;
+      align-items: flex-end;
+
+      padding: 14px;
+
+      background: linear-gradient(
+        to top,
+        rgba(0, 0, 0, .5),
+        transparent 55%
+      );
+
+      pointer-events: none;
+    }
+
+    .image-label {
+      padding: 6px 9px;
+
+      background: rgba(255, 255, 255, .92);
+
+      color: var(--ink);
+
+      font-family: var(--mono);
+      font-size: 9px;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+    }
+
+    .template-info {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+
+      margin-top: 18px;
+      gap: 12px;
+    }
+
+    .template-name {
+      font-family: var(--display);
+      font-size: 19px;
+      font-weight: 700;
+    }
+
+    .template-type {
+      color: var(--graphite);
+
+      font-family: var(--mono);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+    }
+
+    .template-desc {
+      min-height: 72px;
+
+      margin-top: 8px;
+
+      color: var(--graphite);
+
+      font-size: 13px;
+      line-height: 1.75;
+    }
+
+    .template-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+
+      padding-top: 15px;
+      margin-top: 8px;
+
+      border-top: 1px solid var(--line);
+    }
+
+    .price {
+      font-family: var(--mono);
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .plan-link {
+      color: var(--signal);
+
+      font-family: var(--mono);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: .05em;
+    }
+
+    .plan-link:hover {
+      text-decoration: underline;
+    }
+
+    /* =========================
+       METHODE
+    ========================= */
+
+    .steps {
+      position: relative;
+
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 50px;
+
+      margin-top: 60px;
+    }
+
+    .steps-line {
+      position: absolute;
+      top: 20px;
+      left: 0;
+      right: 0;
+
+      height: 1px;
+
+      background: var(--line);
+    }
+
+    .step {
+      position: relative;
+    }
+
+    .step-number {
+      position: relative;
+      z-index: 2;
+
+      width: 40px;
+      height: 40px;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      margin-bottom: 17px;
+
+      background: var(--paper);
+
+      border: 1px solid var(--ink);
+      border-radius: 50%;
+
+      font-family: var(--mono);
+      font-size: 11px;
+    }
+
+    .step h3 {
+      font-family: var(--display);
+      font-size: 20px;
+    }
+
+    .step p {
+      max-width: 330px;
+
+      margin-top: 8px;
+
+      color: var(--graphite);
+
+      font-size: 14px;
+      line-height: 1.75;
+    }
+
+    /* =========================
+       FEATURES
+    ========================= */
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .feature {
+      display: block;
+
+      padding: 26px;
+
+      background: white;
+
+      border: 1px solid var(--line);
+      border-radius: 5px;
+
+      transition:
+        transform .3s ease,
+        box-shadow .3s ease;
+    }
+
+    .feature:hover {
+      transform: translateY(-7px);
+      box-shadow: 0 20px 35px rgba(16, 21, 28, .08);
+    }
+
+    .feature-icon {
+      width: 42px;
+      height: 42px;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      margin-bottom: 20px;
+
+      background: var(--paper);
+
+      border: 1px solid var(--line);
+      border-radius: 2px;
+
+      color: var(--signal);
+    }
+
+    .feature-icon svg {
+      width: 19px;
+      height: 19px;
+
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .feature h3 {
+      font-family: var(--display);
+      font-size: 18px;
+    }
+
+    .feature p {
+      margin-top: 9px;
+
+      color: var(--graphite);
+
+      font-size: 14px;
+      line-height: 1.75;
+    }
+
+    .feature-link {
+      display: inline-flex;
+
+      margin-top: 18px;
+
+      color: var(--signal);
+
+      font-family: var(--mono);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: .05em;
+    }
+
+    .feature:hover .feature-link {
+      text-decoration: underline;
+    }
+
+    /* =========================
+       CONTACT
+    ========================= */
+
+    .contact {
+      padding: 100px 24px;
+
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    .contact-inner {
+      position: relative;
+
+      max-width: 760px;
+
+      margin: auto;
+      padding: 65px 20px;
+
+      text-align: center;
+    }
+
+    .contact-label {
+      color: #747d8a;
+
+      font-family: var(--mono);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: .07em;
+    }
+
+    .contact h2 {
+      max-width: 650px;
+
+      margin: 18px auto 0;
+
+      font-family: var(--display);
+      font-size: clamp(38px, 5vw, 55px);
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -.045em;
+    }
+
+    .contact p {
+      max-width: 450px;
+
+      margin: 18px auto 0;
+
+      color: #9ba3af;
+
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    .contact .button {
+      margin-top: 34px;
+    }
+
+    .mail-icon {
+      width: 15px;
+      height: 15px;
+
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* =========================
+       FOOTER
+    ========================= */
+
+    .footer {
+      max-width: var(--container);
+
+      margin: auto;
+      padding: 30px 24px;
+
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+
+      color: var(--graphite);
+
+      font-family: var(--mono);
+      font-size: 10px;
+      line-height: 1.5;
+    }
+
+    /* =========================
+       ANIMATION
+    ========================= */
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(25px);
+
+      transition:
+        opacity .7s ease,
+        transform .7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* =========================
+       MOBILE
+    ========================= */
+
+    @media (max-width: 900px) {
+
+      .header-inner {
+        padding-left: 18px;
+        padding-right: 18px;
+      }
+
+      .desktop-cta {
+        display: none;
+      }
+
+      .mobile-toggle {
+        display: flex;
+      }
+
+      .nav {
+        position: fixed;
+
+        top: 66px;
+        left: 0;
+        right: 0;
+
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+
+        padding: 8px 18px 20px;
+
+        background: rgba(242, 244, 242, .98);
+        backdrop-filter: blur(15px);
+
+        border-bottom: 1px solid var(--line);
+
+        transform: translateY(-130%);
+        opacity: 0;
+        pointer-events: none;
+
+        transition:
+          transform .3s ease,
+          opacity .3s ease;
+      }
+
+      .nav.open {
+        transform: translateY(0);
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      .nav a {
+        padding: 18px 5px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .hero-inner {
+        grid-template-columns: 1fr;
+        gap: 55px;
+      }
+
+      .hero {
+        padding-top: 65px;
+      }
+
+      .templates-grid,
+      .features-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .collection-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .steps {
+        grid-template-columns: 1fr;
+        gap: 45px;
+      }
+
+      .steps-line {
+        display: none;
+      }
+
+      .stats {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      .footer {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    @media (max-width: 600px) {
+
+      .container {
+        padding-left: 17px;
+        padding-right: 17px;
+      }
+
+      .hero {
+        padding-top: 55px;
+        padding-bottom: 75px;
+      }
+
+      .hero h1 {
+        font-size: 45px;
+      }
+
+      .hero-actions {
+        flex-direction: column;
+      }
+
+      .hero-actions .button {
+        width: 100%;
+      }
+
+      .section {
+        padding-top: 70px;
+        padding-bottom: 70px;
+      }
+
+      .section-title {
+        font-size: 35px;
+      }
+
+      .template-desc {
+        min-height: auto;
+      }
+
+      .template-preview {
+        height: 210px;
+      }
+
+      .preview-image {
+        height: 280px;
+      }
+
+      .contact {
+        padding: 70px 17px;
+      }
+
+      .contact h2 {
+        font-size: 38px;
+      }
+
+      .footer {
+        padding: 25px 17px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- =========================
+       HEADER
+  ========================= -->
+
+  <header class="header">
+
+    <div class="container header-inner">
+
+      <a href="#" class="logo">
+
+        <img
+          src="assets/logo.png"
+          alt="Espace Web"
+          onerror="
+            this.style.display='none';
+            document.querySelector('.logo-fallback').style.display='block';
+          "
+        >
+
+        <span class="logo-fallback">
+          ESPACE WEB
+        </span>
+
+      </a>
+
+      <nav class="nav" id="nav">
+
+        <a href="template.html">
+          Templates
+        </a>
+
+        <a href="#methode">
+          Méthode
+        </a>
+
+        <a href="https://portfolio-azuma.netlify.app/">
+          Portfolio
+        </a>
+
+        <a href="#vision.mail.pro@gmail.com">
+          Contact
+        </a>
+
+      </nav>
+
+      <a
+        href="#templates"
+        class="button button-dark desktop-cta"
+      >
+        Voir les templates
+      </a>
+
+      <button
+        class="mobile-toggle"
+        id="mobileToggle"
+        aria-label="Ouvrir le menu"
+        aria-expanded="false"
+      >
+
+        <span class="hamburger">
+          <span></span>
+          <span></span>
+          <span></span>
+        </span>
+
+      </button>
+
+    </div>
+
+  </header>
+
+
+  <main>
+
+    <!-- =========================
+         HERO
+    ========================= -->
+
+    <section class="hero">
+
+      <div class="container">
+
+        <div class="hero-inner">
+
+          <div class="hero-content reveal">
+
+            <div class="eyebrow">
+
+              <span class="signal">
+                ÉD. 2026
+              </span>
+
+              <span class="eyebrow-line"></span>
+
+              <span>
+                Templates disponibles
+              </span>
+
+            </div>
+
+            <h1>
+              Votre site, dessiné
+              <br>
+              comme un
+              <span class="signal">
+                plan d'exécution.
+              </span>
+            </h1>
+
+            <p class="hero-description">
+              Des templates modernes, rapides et entièrement personnalisables.
+              Choisissez votre modèle, ajoutez votre contenu et lancez votre site.
+            </p>
+
+            <div class="hero-actions">
+
+              <a
+                href="#templates"
+                class="button button-signal"
+              >
+                Découvrir les templates
+                <span>→</span>
+              </a>
+
+              <a
+                href="#methode"
+                class="button button-outline"
+              >
+                Voir la méthode
+              </a>
+
+            </div>
+
+          </div>
+
+
+          <!-- IMAGE PRINCIPALE -->
+
+          <div class="preview-wrapper reveal">
+
+            <div class="preview">
+
+              <span class="crop tl"></span>
+              <span class="crop tr"></span>
+              <span class="crop bl"></span>
+              <span class="crop br"></span>
+
+              <div class="preview-top">
+
+                <span>
+                  fig. 01 — aperçu
+                </span>
+
+                <span>
+                  1440 × 900
+                </span>
+
+              </div>
+
+              <img
+                class="preview-image"
+                src="assets/templates/portfolio.jpg"
+                alt="Aperçu du template Portfolio"
+                onerror="
+                  this.src='https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?auto=format&fit=crop&w=1200&q=80';
+                "
+              >
+
+            </div>
+
+            <div class="preview-line"></div>
+
+          </div>
+
+        </div>
+
+
+        <!-- STATS -->
+
+        <div class="stats reveal">
+
+          <div class="stat">
+
+            <strong>
+              100%
+            </strong>
+
+            <span>
+              Responsive
+            </span>
+
+          </div>
+
+          <div class="stat">
+
+            <strong>
+              20+
+            </strong>
+
+            <span>
+              Sections prêtes à l'emploi
+            </span>
+
+          </div>
+
+          <div class="stat">
+
+            <strong>
+              5 min
+            </strong>
+
+            <span>
+              Pour publier votre première version
+            </span>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- =========================
+         TEMPLATES
+    ========================= -->
+
+    <section
+      id="templates"
+      class="section"
+    >
+
+      <div class="container">
+
+        <div class="collection-header reveal">
+
+          <div>
+
+            <div class="eyebrow">
+
+              <span class="signal">
+                01
+              </span>
+
+              <span class="eyebrow-line"></span>
+
+              <span>
+                La collection
+              </span>
+
+            </div>
+
+            <h2 class="section-title">
+              Des templates pensés
+              pour convertir.
+            </h2>
+
+          </div>
+
+          <p class="collection-description">
+            Chaque template possède son propre style, ses propres couleurs
+            et une structure prête à recevoir votre contenu.
+          </p>
+
+        </div>
+
+
+        <!--
+          LES CARTES SONT CRÉÉES PAR JAVASCRIPT
+        -->
+
+        <div
+          class="templates-grid"
+          id="templatesGrid"
+        ></div>
+
+      </div>
+
+    </section>
+
+
+    <!-- =========================
+         METHODE
+    ========================= -->
+
+    <section
+      id="methode"
+      class="section section-border"
+    >
+
+      <div class="container">
+
+        <div class="eyebrow reveal">
+
+          <span class="signal">
+            02
+          </span>
+
+          <span class="eyebrow-line"></span>
+
+          <span>
+            La méthode
+          </span>
+
+        </div>
+
+        <h2 class="section-title reveal">
+          Trois étapes,
+          zéro friction.
+        </h2>
+
+        <div class="steps">
+
+          <div class="steps-line"></div>
+
+
+          <article class="step reveal">
+
+            <div class="step-number">
+              01
+            </div>
+
+            <h3>
+              Choisir
+            </h3>
+
+            <p>
+              Parcourez la collection et sélectionnez le template
+              qui correspond à votre activité.
+            </p>
+
+          </article>
+
+
+          <article class="step reveal">
+
+            <div class="step-number">
+              02
+            </div>
+
+            <h3>
+              Personnaliser
+            </h3>
+
+            <p>
+              Remplacez les textes, images et couleurs pour créer
+              un site qui vous ressemble.
+            </p>
+
+          </article>
+
+
+          <article class="step reveal">
+
+            <div class="step-number">
+              03
+            </div>
+
+            <h3>
+              Publier
+            </h3>
+
+            <p>
+              Mettez votre site en ligne rapidement et présentez
+              votre activité au monde entier.
+            </p>
+
+          </article>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- =========================
+         PORTFOLIO
+    ========================= -->
+
+    <section
+      id="portfolio"
+      class="section section-border"
+    >
+
+      <div class="container">
+
+        <div class="eyebrow reveal">
+
+          <span class="signal">
+            03
+          </span>
+
+          <span class="eyebrow-line"></span>
+
+          <span>
+            Réalisations
+          </span>
+
+        </div>
+
+        <h2 class="section-title reveal">
+          Conçu pour être utilisé,
+          pas seulement admiré.
+        </h2>
+
+
+        <div class="features-grid">
+
+          <a
+            href="#templates"
+            class="feature reveal"
+          >
+
+            <div class="feature-icon">
+
+              <svg viewBox="0 0 24 24">
+
+                <path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/>
+
+                <path d="M12 3a9 9 0 0 0-9 9c0 2.4.97 4.57 2.54 6.14"/>
+
+                <path d="M12 3a9 9 0 0 1 9 9c0 2.4-.97 4.57-2.54 6.14"/>
+
+                <path d="M12 12l4-3"/>
+
+              </svg>
+
+            </div>
+
+            <h3>
+              Rapide dès le premier chargement
+            </h3>
+
+            <p>
+              Une structure légère et optimisée pour offrir
+              une expérience rapide à vos visiteurs.
+            </p>
+
+            <span class="feature-link">
+              Découvrir →
+            </span>
+
+          </a>
+
+
+          <a
+            href="#templates"
+            class="feature reveal"
+          >
+
+            <div class="feature-icon">
+
+              <svg viewBox="0 0 24 24">
+
+                <rect
+                  x="6"
+                  y="2"
+                  width="12"
+                  height="20"
+                  rx="2"
+                />
+
+                <path d="M11 18h2"/>
+
+              </svg>
+
+            </div>
+
+            <h3>
+              Pensé mobile en premier
+            </h3>
+
+            <p>
+              Chaque template est responsive et s'adapte
+              parfaitement aux smartphones, tablettes et ordinateurs.
+            </p>
+
+            <span class="feature-link">
+              Découvrir →
+            </span>
+
+          </a>
+
+
+          <a
+            href="#templates"
+            class="feature reveal"
+          >
+
+            <div class="feature-icon">
+
+              <svg viewBox="0 0 24 24">
+
+                <path d="M4 6h16"/>
+                <path d="M4 12h16"/>
+                <path d="M4 18h16"/>
+
+                <circle
+                  cx="9"
+                  cy="6"
+                  r="2"
+                />
+
+                <circle
+                  cx="16"
+                  cy="12"
+                  r="2"
+                />
+
+                <circle
+                  cx="7"
+                  cy="18"
+                  r="2"
+                />
+
+              </svg>
+
+            </div>
+
+            <h3>
+              Personnalisable facilement
+            </h3>
+
+            <p>
+              Modifiez les couleurs, textes, images et sections
+              sans avoir besoin de repartir de zéro.
+            </p>
+
+            <span class="feature-link">
+              Découvrir →
+            </span>
+
+          </a>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- =========================
+         CONTACT
+    ========================= -->
+
+    <section
+      id="contact"
+      class="contact"
+    >
+
+      <div class="contact-inner reveal">
+
+        <span
+          class="crop tl"
+          style="color:#3a4250"
+        ></span>
+
+        <span
+          class="crop tr"
+          style="color:#3a4250"
+        ></span>
+
+        <span
+          class="crop bl"
+          style="color:#3a4250"
+        ></span>
+
+        <span
+          class="crop br"
+          style="color:#3a4250"
+        ></span>
+
+
+        <span class="contact-label">
+          fig. 04 — contact
+        </span>
+
+        <h2>
+          Prêt à mettre votre site
+          sur les rails ?
+        </h2>
+
+        <p>
+          Choisissez votre template, personnalisez-le et lancez
+          un site professionnel qui vous ressemble.
+        </p>
+
+        <a
+          href="mailto:vision.mail.pro@gmail.com"
+          class="button button-signal"
+        >
+
+          <svg
+            class="mail-icon"
+            viewBox="0 0 24 24"
+          >
+
+            <rect
+              x="2"
+              y="4"
+              width="20"
+              height="16"
+              rx="2"
+            />
+
+            <path d="m22 6-10 7L2 6"/>
+
+          </svg>
+
+          Me contacter
+
+        </a>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <!-- =========================
+       FOOTER
+  ========================= -->
+
+  <footer class="footer">
+
+    <span>
+      © <span id="year"></span>
+      Espace Web
+    </span>
+
+    <span>
+      Conçus comme des plans d'exécution, pas des maquettes.
+    </span>
+
+  </footer>
+
+
+  <script>
+
+    /* =====================================================
+       TEMPLATES
+
+       👉 C'EST ICI QUE TU AJOUTES TES TEMPLATES
+    ===================================================== */
+
+    const templates = [
+
+      {
+        name: "Portfolio",
+        type: "Portfolio",
+        price: "10€",
+
+        /*
+          IMAGE DU TEMPLATE
+
+          Mets ton image dans :
+          assets/templates/portfolio.jpg
+        */
+
+        image: "assets/templates/portfolio.jpg",
+
+        description:
+          "Un portfolio élégant et personnalisé pour présenter vos projets, vos compétences et votre univers.",
+
+        accent: "#8B5E3C"
+      },
+
+      {
+  name: "Vitrine",
+  type: "Vitrine",
+  price: "15€",
+  image: "assets/templates/vitrine.jpg",
+  description:
+    "Un site vitrine élégant et personnalisé pour présenter votre activité, vos services, vos projets et votre univers.",
+  accent: "#8B5E3C"
+}
+
+
+     
+
+    ];
+
+
+    /* =====================================================
+       GÉNÉRATION DES CARTES
+    ===================================================== */
+
+    const templatesGrid =
+      document.getElementById("templatesGrid");
+
+
+    templates.forEach((template, index) => {
+
+      const card =
+        document.createElement("article");
+
+      card.className =
+        "template-card reveal";
+
+      card.style.transitionDelay =
+        `${index * 80}ms`;
+
+
+      card.innerHTML = `
+
+        <div class="template-preview">
+
+          <span
+            class="crop tl"
+            style="color:${template.accent}"
+          ></span>
+
+          <span
+            class="crop tr"
+            style="color:${template.accent}"
+          ></span>
+
+          <span
+            class="crop bl"
+            style="color:${template.accent}"
+          ></span>
+
+          <span
+            class="crop br"
+            style="color:${template.accent}"
+          ></span>
+
+
+          <img
+            src="${template.image}"
+            alt="Aperçu du template ${template.name}"
+            loading="lazy"
+            onerror="
+              this.src='https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?auto=format&fit=crop&w=1000&q=80';
+            "
+          >
+
+
+          <div class="image-overlay">
+
+            <span class="image-label">
+              ${template.type}
+            </span>
+
+          </div>
+
+        </div>
+
+
+        <div class="template-info">
+
+          <h3 class="template-name">
+            ${template.name}
+          </h3>
+
+          <span class="template-type">
+            ${template.type}
+          </span>
+
+        </div>
+
+
+        <p class="template-desc">
+          ${template.description}
+        </p>
+
+
+        <div class="template-footer">
+
+          <span class="price">
+            ${template.price}
+          </span>
+
+          <a
+            href="#contact"
+            class="plan-link"
+          >
+            Choisir →
+          </a>
+
+        </div>
+
+      `;
+
+
+      templatesGrid.appendChild(card);
+
+    });
+
+
+    /* =====================================================
+       ANNÉE AUTOMATIQUE
+    ===================================================== */
+
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+
+
+    /* =====================================================
+       MENU MOBILE
+    ===================================================== */
+
+    const mobileToggle =
+      document.getElementById("mobileToggle");
+
+    const nav =
+      document.getElementById("nav");
+
+
+    mobileToggle.addEventListener("click", () => {
+
+      const isOpen =
+        nav.classList.toggle("open");
+
+      mobileToggle.classList.toggle(
+        "active",
+        isOpen
+      );
+
+      mobileToggle.setAttribute(
+        "aria-expanded",
+        isOpen
+      );
+
+      document.body.classList.toggle(
+        "menu-open",
+        isOpen
+      );
+
+    });
+
+
+    /* Fermer le menu après clic */
+
+    nav.querySelectorAll("a").forEach(link => {
+
+      link.addEventListener("click", () => {
+
+        nav.classList.remove("open");
+
+        mobileToggle.classList.remove("active");
+
+        mobileToggle.setAttribute(
+          "aria-expanded",
+          "false"
+        );
+
+        document.body.classList.remove(
+          "menu-open"
+        );
+
+      });
+
+    });
+
+
+    /* =====================================================
+       ANIMATION AU SCROLL
+    ===================================================== */
+
+    const revealObserver =
+      new IntersectionObserver(
+
+        entries => {
+
+          entries.forEach(entry => {
+
+            if (!entry.isIntersecting) {
+              return;
+            }
+
+            entry.target.classList.add(
+              "visible"
+            );
+
+            revealObserver.unobserve(
+              entry.target
+            );
+
+          });
+
+        },
+
+        {
+          threshold: 0.12
+        }
+
+      );
+
+
+    /*
+      Important :
+      les cartes sont générées avant cette partie,
+      donc on récupère tous les .reveal maintenant.
+    */
+
+    document
+      .querySelectorAll(".reveal")
+      .forEach(element => {
+
+        revealObserver.observe(element);
+
+      });
+
+
+    /* =====================================================
+       ESC = FERMER LE MENU
+    ===================================================== */
+
+    document.addEventListener("keydown", event => {
+
+      if (
+        event.key === "Escape" &&
+        nav.classList.contains("open")
+      ) {
+
+        nav.classList.remove("open");
+
+        mobileToggle.classList.remove(
+          "active"
+        );
+
+        mobileToggle.setAttribute(
+          "aria-expanded",
+          "false"
+        );
+
+        document.body.classList.remove(
+          "menu-open"
+        );
+
+      }
+
+    });
+
+
+    /* =====================================================
+       LIENS INTERNES
+    ===================================================== */
+
+    document
+      .querySelectorAll('a[href^="#"]')
+      .forEach(link => {
+
+        link.addEventListener("click", event => {
+
+          const id =
+            link.getAttribute("href");
+
+
+          if (
+            !id ||
+            id === "#" ||
+            !document.querySelector(id)
+          ) {
+            return;
+          }
+
+
+          event.preventDefault();
+
+
+          const target =
+            document.querySelector(id);
+
+
+          const headerHeight =
+            document.querySelector(
+              ".header"
+            ).offsetHeight;
+
+
+          const position =
+            target.getBoundingClientRect().top +
+            window.scrollY -
+            headerHeight;
+
+
+          window.scrollTo({
+
+            top: position,
+
+            behavior: "smooth"
+
+          });
+
+        });
+
+      });
+
+  </script>
+
+</body>
+</html>
